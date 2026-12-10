@@ -232,6 +232,20 @@ function Torta({ titulo, sub, dist, colores = {}, tip }) {
   );
 }
 
+function Lugar({ d, total }) {
+  const ciudades = (d.ciudades || []).map((x) => `${x.k}${x.n > 1 ? ` (${x.n})` : ""}`).join(", ");
+  return (
+    <div className="ubic-l">
+      <span className="k" title={d.k}>
+        {d.k}
+        {ciudades && <em>{ciudades}</em>}
+      </span>
+      <span className="t"><i style={{ "--w": pct(d.n, total) + "%" }} /></span>
+      <span className="v">{d.n}</span>
+    </div>
+  );
+}
+
 // ---------- Ubicación desplegable: grupo → departamento/provincia/país → ciudades ----------
 function Ubicacion({ dist, tip }) {
   const [abierto, setAbierto] = useState(null);
@@ -245,7 +259,7 @@ function Ubicacion({ dist, tip }) {
   return (
     <Tarjeta>
       <h3>Ubicación de las empresas</h3>
-      <p className="sub">Sede principal declarada. Toca una opción para ver el departamento, la provincia o el país.</p>
+      <p className="sub">Sede principal declarada. Toca un país para ver la ciudad, el departamento o la provincia.</p>
       <div className="ubic">
         {dist.categorias.map((c) => {
           const p = pct(c.n, dist.total);
@@ -268,20 +282,17 @@ function Ubicacion({ dist, tip }) {
               </button>
               <div className="ubic-det" aria-hidden={!abre}>
                 <div>
-                  {(c.detalle || []).map((d) => {
-                    const pd = pct(d.n, c.n);
-                    const ciudades = (d.ciudades || []).map((x) => `${x.k}${x.n > 1 ? ` (${x.n})` : ""}`).join(", ");
-                    return (
-                      <div className="ubic-l" key={d.k}>
-                        <span className="k" title={d.k}>
-                          {d.k}
-                          {ciudades && <em>{ciudades}</em>}
-                        </span>
-                        <span className="t"><i style={{ "--w": pd + "%" }} /></span>
-                        <span className="v">{d.n}</span>
-                      </div>
-                    );
-                  })}
+                  {(c.detalle || []).map((d) => (
+                    <div key={d.k}>
+                      <Lugar d={d} total={c.n} />
+                      {/* Sección con lugares (Colombia → Resto de Colombia → departamentos y ciudades) */}
+                      {d.lugares && d.lugares.length > 0 && (
+                        <div className="ubic-sub">
+                          {d.lugares.map((l) => <Lugar key={l.k} d={l} total={d.n} />)}
+                        </div>
+                      )}
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -469,6 +480,20 @@ export default function Tablero() {
               <div className="rejilla r-paises">
                 {d.porPais.map((p) => <Pais key={p.pais} p={p} />)}
               </div>
+              {d.total !== null && d.total !== undefined && (
+                <div className="rejilla r-total">
+                  <Tarjeta>
+                    <div className="total-fila">
+                      <div>
+                        <h3>Total de respuestas</h3>
+                        <p className="sub">Todos los países, sin contar a quienes no autorizaron el tratamiento de datos
+                          {d.noAutorizo ? ` (${fmt(d.noAutorizo)})` : ""}.</p>
+                      </div>
+                      <div className="pais-n"><span data-cuenta={d.total}>{fmt(d.total)}</span></div>
+                    </div>
+                  </Tarjeta>
+                </div>
+              )}
             </section>
 
             <div className="cinta">{pista}</div>

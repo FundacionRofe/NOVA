@@ -182,6 +182,10 @@ svg.curva text { fill: var(--ink-3); font-size: 11px; font-family: var(--f-body)
 .ubic-l .k { color: var(--ink-2); display: flex; flex-direction: column; min-width: 0; }
 .ubic-l .k em { font-style: normal; font-size: 11.5px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ubic-l .t i { position: absolute; left: 0; top: 2px; height: 9px; width: var(--w); background: var(--orchid); border-radius: 0 3px 3px 0; }
+.ubic-sub { display: grid; gap: 6px; margin: 6px 0 2px 10px; padding-left: 12px; border-left: 1px dashed rgba(255, 255, 255, .18); }
+.r-total { margin-top: 18px; }
+.total-fila { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.total-fila .sub { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) { .ubic-det, .chev { transition: none; } }
 
 /* Logo NOVA (letras blancas + flor; generado desde el logo oficial) */
