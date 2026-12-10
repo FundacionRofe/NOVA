@@ -183,7 +183,16 @@ svg.curva text { fill: var(--ink-3); font-size: 11px; font-family: var(--f-body)
 .ubic-l .k em { font-style: normal; font-size: 11.5px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ubic-l .t i { position: absolute; left: 0; top: 2px; height: 9px; width: var(--w); background: var(--orchid); border-radius: 0 3px 3px 0; }
 .ubic-sub { display: grid; gap: 6px; margin: 6px 0 2px 10px; padding-left: 12px; border-left: 1px dashed rgba(255, 255, 255, .18); }
-.r-total { margin-top: 18px; }
+.r-total { margin-top: 18px; --neon: #c45cff; }
+/* Tarjeta «Total de respuestas»: borde y cifra en morado neón con brillo que respira */
+.r-total .tarjeta-glow { --backdrop: rgba(150, 60, 220, 0.12); border-radius: 18px; box-shadow: 0 0 0 1px rgba(196, 92, 255, .65), 0 0 18px rgba(196, 92, 255, .45), 0 0 46px rgba(182, 87, 157, .3), inset 0 0 26px rgba(196, 92, 255, .14); animation: neon-respira 3.2s ease-in-out infinite; }
+.r-total h3 { color: #e7c6ff; text-shadow: 0 0 10px rgba(196, 92, 255, .7); }
+.r-total .pais-n span { color: #f3e3ff; text-shadow: 0 0 6px #fff, 0 0 14px var(--neon), 0 0 30px var(--neon), 0 0 56px #8a2be2; }
+@keyframes neon-respira {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(196, 92, 255, .65), 0 0 18px rgba(196, 92, 255, .45), 0 0 46px rgba(182, 87, 157, .3), inset 0 0 26px rgba(196, 92, 255, .14); }
+  50% { box-shadow: 0 0 0 1px rgba(214, 140, 255, .9), 0 0 26px rgba(196, 92, 255, .65), 0 0 64px rgba(182, 87, 157, .45), inset 0 0 32px rgba(196, 92, 255, .22); }
+}
+@media (prefers-reduced-motion: reduce) { .r-total .tarjeta-glow { animation: none; } }
 .total-fila { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .total-fila .sub { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) { .ubic-det, .chev { transition: none; } }
